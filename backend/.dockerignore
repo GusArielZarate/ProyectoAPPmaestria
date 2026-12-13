@@ -1,0 +1,7 @@
+.venv
+__pycache__
+*.db
+storage_privado
+outbox
+.env
+.pytest_cache

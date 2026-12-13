@@ -1,0 +1,29 @@
+Primera ejecución del proceso de alertas:
+{
+  "run_at": "2026-12-13T18:20:42.719560",
+  "enrollments_checked": 10,
+  "sent_to_applicants": 17,
+  "sent_to_tutors": 15,
+  "duplicates_skipped": 0
+}
+
+Segunda ejecución inmediata (deduplicación):
+{
+  "run_at": "2026-12-13T18:20:42.797726",
+  "enrollments_checked": 10,
+  "sent_to_applicants": 0,
+  "sent_to_tutors": 0,
+  "duplicates_skipped": 17
+}
+
+Ejemplos de alertas enviadas:
+- 2026-12-13T18:20:42.789154 · luis.ortega@correo.com · deadline_5 · Recordatorio: 'Propuesta de tema' vence en 4 días
+- 2026-12-13T18:20:42.785884 · luis.ortega@correo.com · deadline_15 · Recordatorio: 'Proyecto de investigación' vence en 12 días
+- 2026-12-13T18:20:42.781961 · javier.mendoza@correo.com · deadline_5 · Recordatorio: 'Propuesta de tema' vence en 4 días
+- 2026-12-13T18:20:42.778574 · javier.mendoza@correo.com · deadline_15 · Recordatorio: 'Proyecto de investigación' vence en 12 días
+- 2026-12-13T18:20:42.774366 · isabel.cordero@correo.com · deadline_15 · Recordatorio: 'Proyecto de investigación' vence en 12 días
+- 2026-12-13T18:20:42.771310 · hugo.navarro@correo.com · deadline_5 · Recordatorio: 'Certificado de curso en línea' vence en 4 días
+- 2026-12-13T18:20:42.769650 · hugo.navarro@correo.com · deadline_15 · Recordatorio: 'Proyecto integrador' vence en 12 días
+- 2026-12-13T18:20:42.765850 · gabriela.leon@correo.com · deadline_5 · Recordatorio: 'Certificado de curso en línea' vence en 4 días
+- 2026-12-13T18:20:42.762613 · gabriela.leon@correo.com · deadline_15 · Recordatorio: 'Proyecto integrador' vence en 12 días
+- 2026-12-13T18:20:42.758661 · fernando.ruiz@correo.com · deadline_5 · Recordatorio: 'Certificado de curso en línea' vence en 4 días

@@ -1,0 +1,156 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+  height: 100%;
+}
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+  --ink: #191919; --ink-2: #5f6368; --line: #e3e6ea; --brand: #1a3c6e;
+}
+* { box-sizing: border-box; }
+a { color: var(--mat-sys-primary); }
+h1 { font: var(--mat-sys-headline-small); margin: 8px 0 12px; }
+h3 { font: var(--mat-sys-title-medium); margin: 0 0 12px; display: flex; align-items: center; gap: 6px; }
+h4 { margin: 14px 0 8px; }
+.muted { color: var(--ink-2); }
+.small { font-size: 12px; }
+.bold { font-weight: 600; }
+.center { text-align: center; }
+.full { width: 100%; }
+.grow { flex: 1 1 260px; }
+.nowrap { white-space: nowrap; }
+.mb { margin-bottom: 12px; }
+.pad { padding: 16px; }
+.text-critical { color: var(--critical); }
+.text-warning { color: #b07800; }
+.text-good { color: #087a1a; }
+
+/* Layout */
+.shell { height: 100vh; }
+.sidenav { width: 248px !important; border-right: 1px solid var(--line); }
+.brand { display: flex; gap: 10px; align-items: center; padding: 18px 16px; font-weight: 600; color: var(--brand); }
+.brand mat-icon { font-size: 32px; width: 32px; height: 32px; }
+.brand small { font-weight: 400; color: var(--ink-2); }
+.mat-mdc-nav-list a.active { background: var(--mat-sys-secondary-container); border-radius: 24px; }
+.topbar { position: sticky; top: 0; z-index: 5; background: var(--brand) !important; color: #fff !important; }
+.topbar button { color: #fff !important; }
+.topbar .title { font-size: 17px; }
+.spacer { flex: 1; }
+.content { padding: 20px 24px 48px; max-width: 1400px; margin: 0 auto; }
+.row-between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.wrap { flex-wrap: wrap; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.actions-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 12px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; margin-bottom: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.form-card { margin-bottom: 16px; }
+.form-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; align-items: center; }
+.form-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.span-2 { grid-column: span 2; }
+.span-3 { grid-column: 1 / -1; }
+.tab-pad { padding: 16px 2px; }
+@media (max-width: 900px) {
+  .content { padding: 12px; }
+  .form-grid, .form-grid.two { grid-template-columns: 1fr; }
+  .span-2, .span-3 { grid-column: auto; }
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* KPIs */
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.kpi { display: flex !important; flex-direction: row !important; gap: 12px; align-items: center; padding: 14px 16px; border-left: 4px solid var(--brand); }
+.kpi mat-icon { color: var(--brand); }
+.kpi-value { font-size: 26px; font-weight: 600; color: var(--ink); line-height: 1.1; }
+.kpi-value.small-value { font-size: 16px; }
+.kpi-label { font-size: 12px; color: var(--ink-2); }
+.kpi-good { border-left-color: var(--good); } .kpi-good mat-icon { color: var(--good); }
+.kpi-warning { border-left-color: var(--warning); } .kpi-warning mat-icon { color: #b07800; }
+.kpi-critical { border-left-color: var(--critical); } .kpi-critical mat-icon { color: var(--critical); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.data-table th { text-align: left; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid var(--line); padding: 8px; white-space: nowrap; }
+.data-table td { border-bottom: 1px solid var(--line); padding: 8px; vertical-align: top; }
+.data-table tbody tr:hover { background: #f7f9fc; }
+.data-table.compact td, .data-table.compact th { padding: 4px 8px; }
+.row-overdue td { background: #fdecec; }
+.progress-cell { min-width: 110px; }
+.progress-cell mat-progress-bar { margin-bottom: 2px; }
+.inline-select { min-width: 150px; font-size: 13px; }
+.pager { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 8px; }
+.link-btn { background: none; border: 0; color: var(--mat-sys-primary); cursor: pointer; font-size: 12px; padding: 4px 0; }
+.chart-box { position: relative; width: 100%; }
+
+/* Semáforo y estados: siempre color + etiqueta */
+.risk { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 12px; font-weight: 600; font-size: 12px; white-space: nowrap; }
+.risk .dot { width: 10px; height: 10px; border-radius: 50%; }
+.risk-low { background: #e6f6e9; color: #087a1a; } .risk-low .dot { background: var(--good); }
+.risk-medium { background: #fff4d6; color: #8a5d00; } .risk-medium .dot { background: var(--warning); }
+.risk-high { background: #fde8e8; color: #b02a2b; } .risk-high .dot { background: var(--critical); }
+.status { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #eef1f5; color: #333; white-space: nowrap; }
+.status-approved, .status-open.status, .status-closed { }
+.status-approved { background: #e6f6e9; color: #087a1a; }
+.status-rejected, .status-failed { background: #fde8e8; color: #b02a2b; }
+.status-pending, .status-submitted, .status-in_progress { background: #e8f0fe; color: #1a4fa0; }
+.status-not_submitted, .status-draft, .status-withdrawn { background: #f1f1f1; color: #555; }
+.btn-good { background: #087a1a !important; color: #fff !important; }
+.btn-critical { background: #c62828 !important; color: #fff !important; }
+
+/* Detalle */
+.kv { display: grid; grid-template-columns: 170px 1fr; gap: 6px 12px; margin: 0; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; }
+.kv.compact { grid-template-columns: 150px 1fr; font-size: 13px; margin-top: 8px; }
+.upload-box { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 8px; background: #f7f9fc; border-radius: 8px; }
+.review { margin-top: 10px; }
+.timeline { list-style: none; padding: 0; margin: 0; border-left: 2px solid var(--line); }
+.timeline li { position: relative; padding: 6px 0 10px 18px; display: grid; grid-template-columns: 140px 220px 1fr; gap: 10px; font-size: 13px; }
+.timeline li::before { content: ''; position: absolute; left: -6px; top: 10px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+@media (max-width: 900px) { .timeline li { grid-template-columns: 1fr; gap: 2px; } }
+pre.mail { white-space: pre-wrap; font-family: inherit; background: #f7f9fc; padding: 12px; border-radius: 8px; }
+
+/* Auth */
+.auth-page { min-height: 100vh; display: grid; place-items: center; background: linear-gradient(135deg, #1a3c6e, #2f6fb5); padding: 16px; }
+.auth-card { width: 100%; max-width: 420px; padding: 28px; }
+.auth-brand { text-align: center; margin-bottom: 16px; color: var(--brand); }
+.auth-brand mat-icon { font-size: 44px; width: 44px; height: 44px; }
+.auth-brand h1 { margin: 6px 0 2px; }
+.auth-card form { display: flex; flex-direction: column; gap: 12px; }
+.demo { margin-top: 12px; font-size: 13px; } .demo button { display: block; font-size: 12px; }
+.snack-error { --mat-snack-bar-container-color: #b02a2b; }

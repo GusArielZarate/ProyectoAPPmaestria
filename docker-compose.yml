@@ -1,0 +1,43 @@
+# Levanta la plataforma completa: PostgreSQL + API (FastAPI) + Frontend (Angular/nginx) + Mailpit (correo local)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: maestria
+      POSTGRES_USER: maestria
+      POSTGRES_PASSWORD: maestria
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maestria"]
+      interval: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["8025:8025"]   # bandeja web para ver los correos enviados
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://maestria:maestria@db:5432/maestria
+      SECRET_KEY: ${SECRET_KEY:-cambie-esta-clave-en-produccion}
+      CORS_ORIGINS: http://localhost:4200,http://localhost:8080
+      STORAGE_BACKEND: local
+      STORAGE_LOCAL_PATH: /data/storage
+      EMAIL_BACKEND: smtp
+      SMTP_HOST: mailpit
+      SMTP_PORT: 1025
+      FRONTEND_URL: http://localhost:8080
+    volumes: [storage:/data]
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["8000:8000"]
+
+  frontend:
+    build: ./frontend
+    depends_on: [backend]
+    ports: ["8080:80"]
+
+volumes:
+  pgdata:
+  storage:

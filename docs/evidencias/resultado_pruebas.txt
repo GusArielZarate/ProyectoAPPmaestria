@@ -1,0 +1,10 @@
+tests/test_plataforma.py::test_registro_y_login PASSED                   [ 11%]
+tests/test_plataforma.py::test_control_de_acceso PASSED                  [ 22%]
+tests/test_plataforma.py::test_crear_programa_convocatoria_curso PASSED  [ 33%]
+tests/test_plataforma.py::test_inscripcion_evidencias_y_avance PASSED    [ 44%]
+tests/test_plataforma.py::test_seguimientos_e_historial PASSED           [ 55%]
+tests/test_plataforma.py::test_clasificacion_riesgo PASSED               [ 66%]
+tests/test_plataforma.py::test_alertas_vencimiento PASSED                [ 77%]
+tests/test_plataforma.py::test_dashboard_se_actualiza PASSED             [ 88%]
+tests/test_plataforma.py::test_reportes PASSED                           [100%]
+========================= 9 passed, 1 warning in 4.43s =========================
