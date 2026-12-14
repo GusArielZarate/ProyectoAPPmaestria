@@ -27,7 +27,7 @@ def _dump(m) -> dict:
     return m.model_dump(mode="json")
 
 
-# ---------------- Programas ----------------
+# Programas
 @router.get("/programs", response_model=list[schemas.ProgramOut])
 def list_programs(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     """Postulantes y tutores ven los programas activos; coordinadores solo los suyos."""
@@ -75,7 +75,7 @@ def update_program(program_id: int, data: schemas.ProgramIn, user: User = Manage
     return program_out(p)
 
 
-# ---------------- Convocatorias ----------------
+# Convocatorias
 @router.get("/calls", response_model=list[schemas.CallOut])
 def list_calls(program_id: int | None = None, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     stmt = select(Call).join(Program).order_by(Call.start_date.desc())
@@ -113,7 +113,7 @@ def update_call(call_id: int, data: schemas.CallIn, user: User = Manager, db: Se
     return call_out(c)
 
 
-# ---------------- Cursos ----------------
+# Cursos
 @router.get("/courses", response_model=list[schemas.CourseOut])
 def list_courses(call_id: int | None = None, user: User = Manager, db: Session = Depends(get_db)):
     stmt = select(Course).join(Call).join(Program).order_by(Course.start_date)
@@ -156,7 +156,7 @@ def update_course(course_id: int, data: schemas.CourseIn, user: User = Manager, 
     return course_out(c)
 
 
-# ---------------- Actividades ----------------
+# Actividades
 def _check_weights(course: Course, new_weight: float, exclude_id: int | None = None) -> None:
     total = sum(a.weight for a in course.activities if a.id != exclude_id) + new_weight
     if total > 100.0001:

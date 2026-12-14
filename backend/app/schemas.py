@@ -12,7 +12,7 @@ class ORM(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-# ---------- Auth / usuarios ----------
+# Auth / usuarios
 class Token(BaseModel):
     access_token: str
     token_type: str = "bearer"
@@ -89,7 +89,7 @@ class MeOut(UserOut):
     profile: ProfileOut | None = None
 
 
-# ---------- Programas / convocatorias / cursos / actividades ----------
+# Programas / convocatorias / cursos / actividades
 class ProgramIn(BaseModel):
     code: str = Field(min_length=2, max_length=30)
     name: str = Field(min_length=3, max_length=200)
@@ -191,7 +191,7 @@ class CourseOut(ORM):
     activities: list[ActivityOut] = []
 
 
-# ---------- Inscripciones ----------
+# Inscripciones
 class EnrollIn(BaseModel):
     call_id: int
 
@@ -224,7 +224,7 @@ class EnrollmentSummary(BaseModel):
     risk_reasons: list[str]
 
 
-# ---------- Evidencias ----------
+# Evidencias
 class EvidenceOut(ORM):
     id: int
     enrollment_id: int
@@ -260,7 +260,7 @@ class EvidenceReview(BaseModel):
         return self
 
 
-# ---------- Seguimientos ----------
+# Seguimientos
 class FollowUpIn(BaseModel):
     contact_at: datetime | None = None
     contact_type: ContactType
@@ -311,7 +311,7 @@ class FollowUpOut(ORM):
     created_at: datetime
 
 
-# ---------- Otros ----------
+# Otros
 class RiskSettingsIO(ORM):
     inactivity_days_high: int = Field(ge=1, le=365)
     unanswered_followups_high: int = Field(ge=1, le=50)

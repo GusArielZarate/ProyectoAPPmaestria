@@ -148,7 +148,7 @@ def _build_xlsx(meta: ReportMeta, sheets: list[tuple[str, list[str], list[list]]
     return buf.getvalue()
 
 
-# --------------------------------------------------------------------------- reporte individual
+# reporte individual
 def applicant_pdf(meta: ReportMeta, e, p, history) -> bytes:
     a = e.applicant
     prof = a.profile
@@ -216,7 +216,7 @@ def _kv_table(rows):
     return t
 
 
-# --------------------------------------------------------------------------- matriz consolidada
+# matriz consolidada
 MATRIX_HEADER = ["Postulante", "Correo", "Programa", "Convocatoria", "Fecha de inscripción", "% de avance",
                  "Días pendientes", "Tutor asignado", "N.º de seguimientos", "Estado", "Nivel de riesgo"]
 
@@ -245,7 +245,7 @@ def matrix_xlsx(meta: ReportMeta, summaries) -> bytes:
     return _build_xlsx(meta, [("Matriz de seguimiento", MATRIX_HEADER, matrix_rows(summaries))])
 
 
-# --------------------------------------------------------------------------- trazabilidad
+# trazabilidad
 TRACE_HEADER = ["N.º de seguimiento", "Fecha", "Postulante", "Responsable", "Tipo de contacto", "Acción realizada",
                 "Resultado", "Respuesta del postulante", "Próxima acción", "Estado final"]
 

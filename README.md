@@ -4,17 +4,16 @@ Aplicación web para administrar programas de maestría, convocatorias y cursos 
 sus evidencias; registrar el seguimiento de tutores; clasificar el riesgo de incumplimiento con un semáforo; enviar
 notificaciones y alertas automáticas; y generar dashboard y reportes PDF/Excel con trazabilidad completa.
 
-| Capa | Tecnología |
-|---|---|
-| Frontend | Angular 22 (standalone + signals) · Angular Material · Chart.js |
-| Backend | Python 3.13 · FastAPI · SQLAlchemy 2 · Alembic · Pydantic 2 |
-| Base de datos | PostgreSQL 16 (SQLite para desarrollo rápido y pruebas) |
-| Reportes | ReportLab (PDF) · openpyxl (Excel) |
-| Tareas programadas | APScheduler (alertas diarias) |
-| Correo | SMTP (Mailpit en local) o archivos `.eml`; preparado para AWS SES |
-| Archivos | Disco privado del servidor; preparado para AWS S3 |
+Tecnologías:
 
-Documentación técnica: [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) · Evidencias de validación: [docs/VALIDACION.md](docs/VALIDACION.md)
+- Frontend: Angular 22, Angular Material y Chart.js.
+- Backend: Python, FastAPI, SQLAlchemy, Alembic y Pydantic.
+- Base de datos: PostgreSQL (SQLite para desarrollo y pruebas).
+- Reportes: ReportLab (PDF) y openpyxl (Excel).
+- Alertas diarias: APScheduler.
+- Correo: SMTP o archivos `.eml`. Archivos: disco privado del servidor.
+
+Más detalle en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) y [docs/VALIDACION.md](docs/VALIDACION.md).
 
 ## Estructura
 
@@ -77,15 +76,12 @@ y ejecute `alembic upgrade head` antes de `python -m app.seed`.
 
 ## Usuarios de prueba
 
-Contraseña de todos: **Maestria2026**
+Son solo para pruebas locales. La contraseña de todos es `Maestria2026`.
 
-| Rol | Correo |
-|---|---|
-| Administrador | admin@maestria.edu |
-| Coordinador (MBA y Ciencia de Datos) | coordinador@maestria.edu |
-| Coordinadora (Educación) | coordinadora2@maestria.edu |
-| Tutor | tutor@maestria.edu · tutora2@maestria.edu · tutor3@maestria.edu |
-| Postulantes | camila.vega@correo.com (riesgo alto), luis.ortega@correo.com (medio), bruno.castillo@correo.com (bajo), andrea.morales@correo.com (aprobada) y otros 8 |
+- Administrador: admin@maestria.edu
+- Coordinador: coordinador@maestria.edu y coordinadora2@maestria.edu
+- Tutor: tutor@maestria.edu, tutora2@maestria.edu y tutor3@maestria.edu
+- Postulantes: camila.vega@correo.com (riesgo alto), luis.ortega@correo.com (medio), bruno.castillo@correo.com (bajo) y otros
 
 Las fechas de los datos de prueba son relativas al día en que se cargan, por lo que siempre hay actividades
 vencidas, próximas a vencer y al día.
