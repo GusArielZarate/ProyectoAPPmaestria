@@ -30,15 +30,15 @@ import { UI } from '../core/shared';
     </div>
 
     <div class="kpis">
-      <mat-card class="kpi"><mat-icon>trending_up</mat-icon><div><div class="kpi-value">{{ d.progress.progress_pct | number:'1.0-1' }}%</div>
+      <mat-card class="kpi"><span class="tile"><mat-icon>trending_up</mat-icon></span><div><div class="kpi-value">{{ d.progress.progress_pct | number:'1.0-1' }}%</div>
         <div class="kpi-label">Avance (esperado {{ d.progress.expected_pct | number:'1.0-0' }}%)</div></div></mat-card>
-      <mat-card class="kpi"><mat-icon>task_alt</mat-icon><div><div class="kpi-value">{{ d.progress.completed }}/{{ d.progress.total }}</div>
+      <mat-card class="kpi"><span class="tile"><mat-icon>task_alt</mat-icon></span><div><div class="kpi-value">{{ d.progress.completed }}/{{ d.progress.total }}</div>
         <div class="kpi-label">Actividades aprobadas</div></div></mat-card>
-      <mat-card class="kpi" [class.kpi-critical]="d.progress.overdue"><mat-icon>event_busy</mat-icon><div>
+      <mat-card class="kpi" [class.kpi-critical]="d.progress.overdue"><span class="tile"><mat-icon>event_busy</mat-icon></span><div>
         <div class="kpi-value">{{ d.progress.overdue }}</div><div class="kpi-label">Actividades vencidas</div></div></mat-card>
-      <mat-card class="kpi"><mat-icon>schedule</mat-icon><div><div class="kpi-value">{{ d.progress.days_remaining ?? '—' }}</div>
+      <mat-card class="kpi"><span class="tile"><mat-icon>schedule</mat-icon></span><div><div class="kpi-value">{{ d.progress.days_remaining ?? '—' }}</div>
         <div class="kpi-label">Días para el próximo plazo</div></div></mat-card>
-      <mat-card class="kpi"><mat-icon>flag</mat-icon><div><div class="kpi-value small-value"><app-status [value]="d.summary.status" [map]="L.enr" /></div>
+      <mat-card class="kpi"><span class="tile"><mat-icon>flag</mat-icon></span><div><div class="kpi-value small-value"><app-status [value]="d.summary.status" [map]="L.enr" /></div>
         <div class="kpi-label">Estado · {{ d.progress.meets_requirements ? 'cumple requisitos' : 'requisitos pendientes' }}</div></div></mat-card>
     </div>
 

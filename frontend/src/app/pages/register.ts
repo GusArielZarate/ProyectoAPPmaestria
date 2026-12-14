@@ -10,7 +10,7 @@ import { UI } from '../core/shared';
   template: `
   <div class="auth-page">
     <mat-card class="auth-card">
-      <div class="auth-brand"><mat-icon>person_add</mat-icon><h1>Registro de postulante</h1></div>
+      <div class="auth-brand"><img src="img/logo.png" alt="Logo" class="auth-logo"><h1>Registro de postulante</h1></div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <mat-form-field class="full"><mat-label>Nombre completo</mat-label><input matInput formControlName="full_name" required>
           @if (form.controls.full_name.touched && form.controls.full_name.invalid) { <mat-error>Mínimo 3 caracteres</mat-error> }</mat-form-field>
@@ -20,7 +20,7 @@ import { UI } from '../core/shared';
         <mat-form-field class="full"><mat-label>Contraseña</mat-label><input matInput type="password" formControlName="password" required>
           <mat-hint>Mínimo 8 caracteres, con letras y números</mat-hint>
           @if (form.controls.password.touched && form.controls.password.invalid) { <mat-error>Mínimo 8 caracteres con letras y números</mat-error> }</mat-form-field>
-        <button mat-flat-button class="full" [disabled]="form.invalid || loading()">Crear cuenta</button>
+        <button mat-flat-button class="full btn-gold" [disabled]="form.invalid || loading()">Crear cuenta</button>
       </form>
       <p class="center"><a routerLink="/login">Ya tengo cuenta</a></p>
     </mat-card>

@@ -10,14 +10,14 @@ import { UI } from '../core/shared';
   template: `
   <div class="auth-page">
     <mat-card class="auth-card">
-      <div class="auth-brand"><mat-icon>workspace_premium</mat-icon>
+      <div class="auth-brand"><img src="img/logo.png" alt="Logo" class="auth-logo">
         <h1>Cursos Preparatorios de Maestrías</h1><p>Gestión y seguimiento de postulantes</p></div>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <mat-form-field class="full"><mat-label>Correo electrónico</mat-label>
           <input matInput formControlName="email" type="email" autocomplete="username" required></mat-form-field>
         <mat-form-field class="full"><mat-label>Contraseña</mat-label>
           <input matInput formControlName="password" type="password" autocomplete="current-password" required></mat-form-field>
-        <button mat-flat-button class="full" [disabled]="form.invalid || loading()">Ingresar</button>
+        <button mat-flat-button class="full btn-gold" [disabled]="form.invalid || loading()">Ingresar <mat-icon iconPositionEnd>arrow_forward</mat-icon></button>
       </form>
       <p class="center">¿Eres postulante y no tienes cuenta? <a routerLink="/registro">Crear cuenta</a></p>
       <details class="demo"><summary>Usuarios de demostración (contraseña Maestria2026)</summary>

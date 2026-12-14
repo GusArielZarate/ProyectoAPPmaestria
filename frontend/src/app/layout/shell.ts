@@ -35,7 +35,7 @@ const MENU: MenuItem[] = [
   template: `
   <mat-sidenav-container class="shell">
     <mat-sidenav #nav [mode]="mobile() ? 'over' : 'side'" [opened]="!mobile()" class="sidenav">
-      <div class="brand"><mat-icon>workspace_premium</mat-icon><span>Maestrías<br><small>Cursos preparatorios</small></span></div>
+      <div class="brand"><img src="img/logo.png" alt="Logo" class="brand-logo"><span>Maestrías<br><small>Cursos preparatorios</small></span></div>
       <mat-nav-list>
         @for (m of menu(); track m.path) {
           <a mat-list-item [routerLink]="m.path" routerLinkActive="active" (click)="mobile() && nav.close()">

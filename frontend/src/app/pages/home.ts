@@ -44,31 +44,31 @@ import { UI } from '../core/shared';
         <button mat-stroked-button (click)="load()"><mat-icon>refresh</mat-icon>Actualizar</button>
       </div>
     </div>
-    <p class="muted">Indicadores calculados en vivo desde la base de datos · {{ d.generated_at | fecha }}</p>
+    <p class="muted page-note"><mat-icon>bolt</mat-icon>Indicadores calculados en vivo desde la base de datos · {{ d.generated_at | fecha }}</p>
     <div class="kpis">
       @for (k of kpis; track k.key) {
-        <mat-card class="kpi" [class]="k.cls ?? ''">
-          <mat-icon>{{ k.icon }}</mat-icon>
+        <mat-card class="kpi" [class]="(k.cls ?? '') + ($first ? ' kpi-featured' : '')">
+          <span class="tile"><mat-icon>{{ k.icon }}</mat-icon></span>
           <div><div class="kpi-value">{{ d.kpis[k.key] }}{{ k.suffix ?? '' }}</div><div class="kpi-label">{{ k.label }}</div></div>
         </mat-card>
       }
     </div>
     <div class="grid-2">
-      <mat-card class="pad"><h3>Clasificación por nivel de riesgo</h3>
+      <mat-card class="pad"><h3><span class="tile"><mat-icon>traffic</mat-icon></span>Clasificación por nivel de riesgo</h3>
         <app-chart title="Riesgo" [labels]="riskChart().labels" [series]="riskChart().series" /></mat-card>
-      <mat-card class="pad"><h3>Postulantes por programa</h3>
+      <mat-card class="pad"><h3><span class="tile"><mat-icon>school</mat-icon></span>Postulantes por programa</h3>
         <app-chart title="Programas" [horizontal]="true" [labels]="programChart().labels" [series]="programChart().series" /></mat-card>
-      <mat-card class="pad"><h3>Estado de avance de los postulantes</h3>
+      <mat-card class="pad"><h3><span class="tile"><mat-icon>trending_up</mat-icon></span>Estado de avance de los postulantes</h3>
         <app-chart title="Avance" [labels]="bucketChart().labels" [series]="bucketChart().series" /></mat-card>
-      <mat-card class="pad"><h3>Actividades completadas y pendientes</h3>
+      <mat-card class="pad"><h3><span class="tile"><mat-icon>task_alt</mat-icon></span>Actividades completadas y pendientes</h3>
         <app-chart title="Actividades" [labels]="actChart().labels" [series]="actChart().series" /></mat-card>
-      <mat-card class="pad"><h3>Cumplimiento de fechas</h3>
+      <mat-card class="pad"><h3><span class="tile"><mat-icon>event_available</mat-icon></span>Cumplimiento de fechas</h3>
         <app-chart title="Cumplimiento" [labels]="complianceChart().labels" [series]="complianceChart().series" /></mat-card>
-      <mat-card class="pad"><h3>Seguimientos realizados por tutor</h3>
+      <mat-card class="pad"><h3><span class="tile"><mat-icon>support_agent</mat-icon></span>Seguimientos realizados por tutor</h3>
         <app-chart title="Seguimientos" [horizontal]="true" [labels]="tutorChart().labels" [series]="tutorChart().series" /></mat-card>
     </div>
     <mat-card class="pad">
-      <h3>Postulantes en riesgo</h3>
+      <h3><span class="tile"><mat-icon>warning</mat-icon></span>Postulantes en riesgo</h3>
       <div class="table-wrap"><table class="data-table">
         <thead><tr><th>Postulante</th><th>Programa</th><th>Tutor</th><th>Avance</th><th>Días al plazo</th><th>Riesgo</th><th>Motivos</th></tr></thead>
         <tbody>
