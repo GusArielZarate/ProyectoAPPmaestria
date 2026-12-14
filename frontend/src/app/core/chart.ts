@@ -4,7 +4,7 @@ import { Chart, registerables } from 'chart.js';
 Chart.register(...registerables);
 
 /** Paleta: series categóricas en orden fijo y colores de estado reservados (con etiqueta siempre). */
-export const SERIES = ['#257de0', '#f47230', '#00b894'];
+export const SERIES = ['#002d72', '#910048', '#eaaa00'];
 export const STATUS = { good: '#0aac23', warning: '#fbb315', serious: '#f18a59', critical: '#dc3c3d', neutral: '#9e9e9e' };
 
 export interface Series { label: string; data: number[]; colors?: string[]; color?: string; }
