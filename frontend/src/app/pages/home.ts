@@ -47,7 +47,7 @@ import { UI } from '../core/shared';
     <p class="muted page-note"><mat-icon>bolt</mat-icon>Indicadores calculados en vivo desde la base de datos · {{ d.generated_at | fecha }}</p>
     <div class="kpis">
       @for (k of kpis; track k.key) {
-        <mat-card class="kpi" [class]="(k.cls ?? '') + ($first ? ' kpi-featured' : '')">
+        <mat-card class="kpi" [class]="k.cls ?? ''">
           <span class="tile"><mat-icon>{{ k.icon }}</mat-icon></span>
           <div><div class="kpi-value">{{ d.kpis[k.key] }}{{ k.suffix ?? '' }}</div><div class="kpi-label">{{ k.label }}</div></div>
         </mat-card>

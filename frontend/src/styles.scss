@@ -272,7 +272,7 @@ a:hover { color: var(--brand-2); }
 /* Login y registro con foto del campus */
 .auth-page {
   background:
-    linear-gradient(135deg, rgba(145, 0, 72, .78), rgba(0, 45, 114, .72)),
+    linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)),
     url('/img/campus.jpg') center / cover no-repeat fixed;
 }
 .auth-card { background: rgba(255, 255, 255, .97) !important; border-top: 5px solid var(--accent) !important;
